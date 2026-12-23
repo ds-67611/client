@@ -3,6 +3,8 @@
 Цель: создание OAuth клиента (приложения) для доступа к сервисам Гугл
 
 Проект: https://console.cloud.google.com/home/dashboard?project=ds-67611
+Project ID: ds-67611
+Project number: 854979983038
 
 Функционал: Google Auth Platform, раздел Branding
 
