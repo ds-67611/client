@@ -163,14 +163,20 @@ Google определяет Authorized Domain через **Top Private Domain** 
 
 ---
 
-## 9. Открытые решения, требующие ввода от пользователя
+## 9. Зафиксированные решения пользователя (2026-12-24)
 
-1. **Официальное название приложения (`App Name`)** — без товарных знаков Google (например, «Google ...»).
-2. **Целевые Google API и точные scopes** — действительно ли нужны `Sensitive` / `Restricted` scopes (как сейчас зафиксировано на карточке `Data access status` в `ds-67611`) или задачу можно свести к `Non-sensitive` / `Personal mode` (подробнее в [data-access-and-verification.md](data-access-and-verification.md)).
-3. **Домен для сайта:** пробовать `<username>.github.io` (какой именно GitHub-аккаунт/репозиторий?) с риском спора по `answer/13804266`, или сразу подключать собственный домен с DNS TXT?
-4. **Нужен ли загружаемый App Logo** (учитывая, что он сам по себе запускает Brand Verification даже при non-sensitive scopes).
-5. **Email для `User support email` и `Developer contact information`** (`devidscotti67611@gmail.com` или Google Group).
-6. **Опубликованные `OAuth Clients`** (Web с HTTPS redirect URIs vs Desktop/CLI с loopback `127.0.0.1` — влияет на список Authorized Domains и Demo Video).
+1. **Целевые Google API и scopes:** **Google Drive API (`drive.googleapis.com`)** — в первую очередь чтение (`drive.readonly`), во вторую — запись (`drive`, либо связка `drive.readonly` + `drive.file` для записи только созданных приложением файлов). Оба основных варианта (`drive.readonly` и `drive`) относятся к тиру **Restricted** (подробнее в [data-access-and-verification.md](data-access-and-verification.md)).
+2. **Уровень проработки и брендинг:** максимальная профессиональная проработка ради практического опыта — полноценный сайт (Homepage + HTML Privacy Policy + HTML Terms of Service) и отдельный **App Logo** (`120×120 px`, квадрат, PNG/JPG/BMP, ≤1 MB, без товарных знаков Google, сознательно проходим Brand Verification); контактный и support email — `devidscotti67611@gmail.com` (Project Owner).
+3. **Домен без покупки нового:** используем GitHub Pages 3-го уровня **`ds-67611.github.io`** (по текущему remote `https://github.com/ds-67611/client.git` владелец — `ds-67611`). Конкретный порядок подготовки:
+   - создать/опубликовать корневой репозиторий `ds-67611.github.io` (чтобы `https://ds-67611.github.io/` не отдавал `404`);
+   - верифицировать корневой URL-prefix `https://ds-67611.github.io/` в Search Console под аккаунтом Project Owner (`devidscotti67611@gmail.com`);
+   - добавить `ds-67611.github.io` в `Authorized domains`;
+   - указывать финальные URL с закрывающим `/` без 301-редиректов.
+4. **Честная оговорка по малой ЦА (<100 пользователей):** по первоисточникам Google ([answer/13464323](https://support.google.com/cloud/answer/13464323?hl=en), [answer/7454865](https://support.google.com/cloud/answer/7454865?hl=en), [answer/13804266](https://support.google.com/cloud/answer/13804266?hl=en)), лимит «<100 пользователей» даёт исключение от верификации **в целом** (*Limited Audience / Unverified* с Danger UI), но **не** отменяет проверку владения доменом при прохождении `Verify Branding`. При этом общие доки Google допускают URL-prefix верификацию Search Console — поэтому пробуем `ds-67611.github.io` осознанно, держа в голове риск отказа по `answer/13804266`.
+
+### Остаётся уточнить перед вёрсткой сайта
+- **Конкретное оригинальное `App Name`** (без товарных знаков Google).
+- **Итоговый базовый URL:** корневой `https://ds-67611.github.io/` или project-страница `https://ds-67611.github.io/client/`.
 
 ---
 

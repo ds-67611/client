@@ -16,7 +16,7 @@
   - `core.disable_prompts = "True"`
   - `core.disable_usage_reporting = "True"`
   - `accessibility.screen_reader = "False"`
-- **Application Default Credentials (ADC):** файл `C:\Users\f\AppData\Roaming\gcloud\application_default_credentials.json` существует (`382` байт, `LastWriteTime = 12/24/2026 2:35:20 AM`, `type = "authorized_user"`), **но поле `quota_project_id` пустое** (из-за этого `developer-knowledge` MCP возвращает `403 Forbidden`, см. [plugin-and-skills-experience.md](plugin-and-skills-experience.md)).
+- **Application Default Credentials (ADC):** файл `C:\Users\f\AppData\Roaming\gcloud\application_default_credentials.json` существует (`382` байт, `LastWriteTime = 12/24/2026 2:35:20 AM` на старте аудита, `type = "authorized_user"`). Изначально поле `quota_project_id` было пустым; в ходе сессии пользователь обновил его через `gcloud auth application-default set-quota-project ds-67611` (`quota_project_id=ds-67611`) и **полностью перезагрузил Antigravity**, после чего `developer-knowledge` MCP (`search_documents` и `get_documents`) **заработал нативно** (подробнее в [plugin-and-skills-experience.md](plugin-and-skills-experience.md)).
 - **Переменные окружения (`CLOUDSDK_*`, `GOOGLE_APPLICATION_CREDENTIALS`, `DEVELOPERKNOWLEDGE_API_KEY`, `GOOGLE_API_KEY`):** все не заданы (`unset`).
 
 ---

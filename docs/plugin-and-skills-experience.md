@@ -73,16 +73,16 @@
 
 ### 2.1. Сравнительная таблица «До vs После»
 
-| Поверхность / инструмент | ДО включения API | ПОСЛЕ включения `developerknowledge.googleapis.com` | Задержка / статус |
-| :--- | :--- | :--- | :--- |
-| **MCP `search_documents`** | `server name ... failed to load: sending "tools/call": Forbidden` | `calling "tools/call": sending "tools/call": Forbidden` (повтор через ~30 с — то же) | `403 Forbidden` |
-| **MCP `answer_query`** | `Forbidden` | `server name ... failed to load: sending "tools/call": Forbidden` | `403 Forbidden` |
-| **MCP `get_documents`** | `Forbidden` | Падает до разбора аргументов | `403 Forbidden` |
-| **MCP `list_resources`** | `Forbidden` | `server name ... failed to load: sending "tools/call": Forbidden` | `403 Forbidden` |
-| **REST `documents:searchDocumentChunks`** (`X-Goog-User-Project: ds-67611`) | `403 SERVICE_DISABLED` (`projects/ds-67611`) | **200 OK** (по запросам Агентов 1 и 4: 22 вызова, чистые чанки Markdown) | `397–2180 ms` |
-| **REST `documents:batchGet`** (`GET`, `X-Goog-User-Project: ds-67611`) | не дошло | **200 OK** (21 полный Markdown-документ, `updateTime` до `2026-12-03`) | `391–1785 ms` |
-| **REST `:answerQuery`** (`X-Goog-User-Project: ds-67611`) | не дошло | **200 OK** (~61 KB JSON, `answer.answerText`, `citations`, `references`) | `4834–4960 ms` (**критические ошибки, см. §2.3**) |
-| **REST с ADC-токеном БЕЗ `X-Goog-User-Project`** (симуляция MCP) | `403 SERVICE_DISABLED` | **`403 PERMISSION_DENIED / SERVICE_DISABLED` на `projects/764086051850`** | `311 ms` (первопричина сбоя MCP) |
+| Поверхность / инструмент | ДО включения API | ПОСЛЕ включения API (до рестарта Antigravity) | ПОСЛЕ `set-quota-project` + полного рестарта Antigravity | Задержка / статус |
+| :--- | :--- | :--- | :--- | :--- |
+| **MCP `search_documents`** | `server name ... failed to load: sending "tools/call": Forbidden` | `calling "tools/call": sending "tools/call": Forbidden` | **Работает нативно** (`api-specific-auth`, `docs/api/auth` в Markdown) | `200 OK` |
+| **MCP `get_documents`** | `Forbidden` | Падает до разбора аргументов | **Работает нативно** (полный документ `api-specific-auth`) | `200 OK` |
+| **MCP `answer_query`** | `Forbidden` | `server name ... failed to load: sending "tools/call": Forbidden` | Не перезапускался (известный баг RAG — см. §2.3) | — |
+| **MCP `list_resources`** | `Forbidden` | `server name ... failed to load: sending "tools/call": Forbidden` | Не перепроверялся после рестарта | — |
+| **REST `documents:searchDocumentChunks`** (`X-Goog-User-Project: ds-67611`) | `403 SERVICE_DISABLED` (`projects/ds-67611`) | **200 OK** (22 вызова, чистые чанки Markdown) | — | `397–2180 ms` |
+| **REST `documents:batchGet`** (`GET`, `X-Goog-User-Project: ds-67611`) | не дошло | **200 OK** (21 полный Markdown-документ, `updateTime` до `2026-12-03`) | — | `391–1785 ms` |
+| **REST `:answerQuery`** (`X-Goog-User-Project: ds-67611`) | не дошло | **200 OK** (~61 KB JSON, `answer.answerText`, `citations`, `references`) | — | `4834–4960 ms` (**критические ошибки, см. §2.3**) |
+| **REST с ADC-токеном БЕЗ `X-Goog-User-Project`** (симуляция MCP) | `403 SERVICE_DISABLED` | **`403 PERMISSION_DENIED / SERVICE_DISABLED` на `projects/764086051850`** | — | `311 ms` (первопричина сбоя MCP) |
 
 ### 2.2. Точная причина, почему MCP всё ещё возвращает `Forbidden`
 
@@ -92,11 +92,19 @@
    > `The developerknowledge.googleapis.com API requires a quota project, which is not set by default. reason: SERVICE_DISABLED, consumer: projects/764086051850`
 3. MCP-клиент Antigravity **полностью проглатывает тело ошибки Google** и отдаёт голое `sending "tools/call": Forbidden`.
 
-**Команда для ручной проверки починки MCP (выполнять пользователю):**
-```powershell
-gcloud auth application-default set-quota-project ds-67611
-```
-*(При необходимости после этого перезагрузить MCP-сервер `developer-knowledge` в Antigravity. Если Antigravity использует собственный внутренний OAuth-токен IDE, а не локальный `application_default_credentials.json`, команда не изменит поведение MCP — но сразу это выявит.)*
+**Проверенный 3-шаговый рецепт запуска `developer-knowledge` MCP на локальной Windows:**
+1. Включить `developerknowledge.googleapis.com` в GCP-проекте (`ds-67611`).
+2. Прописать quota project в локальном ADC:
+   ```powershell
+   gcloud auth application-default set-quota-project ds-67611
+   ```
+3. **Полностью перезагрузить Antigravity** (рантайм кэширует старый ADC-профиль до перезапуска).
+
+**Результат живой перепроверки (2026-12-24):**
+- До рестарта Antigravity (даже после `quota_project_id=ds-67611` в `application_default_credentials.json`) MCP `search_documents` всё ещё возвращал `calling "tools/call": sending "tools/call": Forbidden`, а контрольный REST-вызов с токеном ADC **без** заголовка `X-Goog-User-Project` подтвердил, что сам Bearer-токен не содержит `quota_project_id` внутри себя (его обязан прочитать из JSON и передать клиентский рантайм).
+- **После полного перезапуска Antigravity оба нативных MCP-вызова заработали:**
+  - `search_documents(query="Google Drive API scopes restricted drive.readonly")` → **успех** (вернул полные Markdown-чанки `documents/developers.google.com/workspace/drive/api/guides/api-specific-auth` и `documents/developers.google.com/workspace/docs/api/auth`).
+  - `get_documents(names=["documents/developers.google.com/workspace/drive/api/guides/api-specific-auth"])` → **успех** (вернул полный Markdown-документ).
 
 ### 2.3. Критический дефект `:answerQuery` (серверного RAG)
 
@@ -117,7 +125,7 @@ gcloud auth application-default set-quota-project ds-67611
 | `docs.cloud.google.com` (базовые сервисы: IAP, IAM, Cloud Run, Storage) | **Да** | Проверено запросами и `batchGet` |
 | `knowledge.workspace.google.com` | **Да (но не указан в `supported-domains.md`!)** | Рассинхрон внутри плагина: `supported-domains.md` перечисляет 19 доменов (включая `ai.google.dev`), а схема `search_documents.json` — 22 (плюс `source.android.com`, `genkit.dev`, `aistudio.google.com`, `pay.google.com`, `knowledge.workspace.google.com`, без `ai.google.dev`) |
 | **`support.google.com` (`/cloud/answer/*`, `/webmasters/answer/*`)** | **Нет (0 документов!)** | Проверено 3 способами: фильтр `data_source = "support.google.com"` → `0` результатов; прямые `GET` на `answer/10311615` и `answer/13463073` → **`404 Not Found`**. А именно там лежит ~70% требований к сайту, логотипу, Privacy Policy, Search Console, Personal mode и CASA FAQ! |
-| **`docs.cloud.google.com/auth-platform/*`** | **Нет (0 документов!)** | Поиск `"Google Auth Platform"` по `docs.cloud.google.com` дал 0 URL с `/auth-platform/`; прямой `GET documents/docs.cloud.google.com/auth-platform/docs/overview` → **`404 Not Found`** |
+| **`docs.cloud.google.com/auth-platform/*`** | **Нет (0 документов!)** | Поиск `"Google Auth Platform"` по `docs.cloud.google.com` дал 0 URL с `/auth-platform/`; прямой `GET documents/docs.cloud.google.com/auth-platform/docs/overview` → **`404 Not Found`**. Проверка самой страницы `https://docs.cloud.google.com/auth-platform/docs/overview` в открытом вебе (`HEAD`) **тоже вернула `404 Not Found`** — значит, это не проблема прав `ds-67611`, а реальное отсутствие раздела: вся справка новой консоли живёт на `support.google.com/cloud/answer/*`! |
 | `about.google`, `developers.googleblog.com`, `publicsuffix.org`, `github.com/google/guava/wiki`, `docs.github.com`, `appdefensealliance.org` | **Нет** | Внешние / не-Google / блог-источники |
 
 ---
