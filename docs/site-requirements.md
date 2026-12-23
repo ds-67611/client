@@ -175,7 +175,7 @@ Google определяет Authorized Domain через **Top Private Domain** 
 4. **Честная оговорка по малой ЦА (<100 пользователей):** по первоисточникам Google ([answer/13464323](https://support.google.com/cloud/answer/13464323?hl=en), [answer/7454865](https://support.google.com/cloud/answer/7454865?hl=en), [answer/13804266](https://support.google.com/cloud/answer/13804266?hl=en)), лимит «<100 пользователей» даёт исключение от верификации **в целом** (*Limited Audience / Unverified* с Danger UI), но **не** отменяет проверку владения доменом при прохождении `Verify Branding`. При этом общие доки Google допускают URL-prefix верификацию Search Console — поэтому пробуем `ds-67611.github.io` осознанно, держа в голове риск отказа по `answer/13804266`.
 
 ### Остаётся уточнить перед вёрсткой сайта
-- **Конкретное оригинальное `App Name`** (без товарных знаков Google).
+- **Конкретное оригинальное `App Name`** (без товарных знаков Google) — **не блокирует работу**: в контентном ТЗ [site-content-spec.md](site-content-spec.md) используется единая подставляемая переменная `{{APP_NAME}}`, а внутренние ссылки между страницами заданы относительными (`./privacy.html`, `./terms.html`) для быстрого переезда на CNAME-поддомен при необходимости.
 
 ---
 
