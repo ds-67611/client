@@ -167,16 +167,15 @@ Google определяет Authorized Domain через **Top Private Domain** 
 
 1. **Целевые Google API и scopes:** **Google Drive API (`drive.googleapis.com`)** — в первую очередь чтение (`drive.readonly`), во вторую — запись (`drive`, либо связка `drive.readonly` + `drive.file` для записи только созданных приложением файлов). Оба основных варианта (`drive.readonly` и `drive`) относятся к тиру **Restricted** (подробнее в [data-access-and-verification.md](data-access-and-verification.md)).
 2. **Уровень проработки и брендинг:** максимальная профессиональная проработка ради практического опыта — полноценный сайт (Homepage + HTML Privacy Policy + HTML Terms of Service) и отдельный **App Logo** (`120×120 px`, квадрат, PNG/JPG/BMP, ≤1 MB, без товарных знаков Google, сознательно проходим Brand Verification); контактный и support email — `devidscotti67611@gmail.com` (Project Owner).
-3. **Домен без покупки нового:** используем GitHub Pages 3-го уровня **`ds-67611.github.io`** (по текущему remote `https://github.com/ds-67611/client.git` владелец — `ds-67611`). Конкретный порядок подготовки:
-   - создать/опубликовать корневой репозиторий `ds-67611.github.io` (чтобы `https://ds-67611.github.io/` не отдавал `404`);
+3. **Домен и базовый URL (без покупки нового домена):** корневой GitHub Pages **`https://ds-67611.github.io/`** (Authorized domain: `ds-67611.github.io`). Целевые маршруты: Homepage — `https://ds-67611.github.io/`, Privacy Policy — `https://ds-67611.github.io/privacy.html` (или `/privacy/`), Terms of Service — `https://ds-67611.github.io/terms.html` (или `/terms/`). Конкретный порядок подготовки:
+   - чтобы сайт публиковался в корне `https://ds-67611.github.io/`, целевой репозиторий на GitHub должен называться **`ds-67611/ds-67611.github.io`** (переименовать текущий `ds-67611/client` или публиковать сайт из репозитория `ds-67611.github.io`);
    - верифицировать корневой URL-prefix `https://ds-67611.github.io/` в Search Console под аккаунтом Project Owner (`devidscotti67611@gmail.com`);
    - добавить `ds-67611.github.io` в `Authorized domains`;
-   - указывать финальные URL с закрывающим `/` без 301-редиректов.
+   - указывать финальные URL с закрывающим `/` (для директорий) без 301-редиректов.
 4. **Честная оговорка по малой ЦА (<100 пользователей):** по первоисточникам Google ([answer/13464323](https://support.google.com/cloud/answer/13464323?hl=en), [answer/7454865](https://support.google.com/cloud/answer/7454865?hl=en), [answer/13804266](https://support.google.com/cloud/answer/13804266?hl=en)), лимит «<100 пользователей» даёт исключение от верификации **в целом** (*Limited Audience / Unverified* с Danger UI), но **не** отменяет проверку владения доменом при прохождении `Verify Branding`. При этом общие доки Google допускают URL-prefix верификацию Search Console — поэтому пробуем `ds-67611.github.io` осознанно, держа в голове риск отказа по `answer/13804266`.
 
 ### Остаётся уточнить перед вёрсткой сайта
 - **Конкретное оригинальное `App Name`** (без товарных знаков Google).
-- **Итоговый базовый URL:** корневой `https://ds-67611.github.io/` или project-страница `https://ds-67611.github.io/client/`.
 
 ---
 
