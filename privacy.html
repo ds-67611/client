@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Oak Drawer</title>
+  <meta name="description" content="How Oak Drawer accesses, uses, protects, and deletes Google Drive data locally on your device, including encrypted token storage, Limited Use compliance, and zero AI/ML training.">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="canonical" href="https://ds-67611.github.io/privacy.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Oak Drawer">
+  <meta property="og:title" content="Privacy Policy — Oak Drawer">
+  <meta property="og:description" content="How Oak Drawer accesses, uses, protects, and deletes Google Drive data locally on your device, including encrypted token storage, Limited Use compliance, and zero AI/ML training.">
+  <meta property="og:url" content="https://ds-67611.github.io/privacy.html">
+  <meta property="og:image" content="https://ds-67611.github.io/assets/hero-oak.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/logo-120.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to policy text</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Oak Drawer home">
+        <img class="brand-logo" src="./assets/logo-120.png" width="120" height="120" alt="Oak Drawer logo: a green oak leaf resting on weathered silvered oak wood">
+        <span>Oak Drawer</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./">Home</a>
+        <a href="./#how-it-works">How it works</a>
+        <a href="./#data-access">Data access</a>
+        <a href="./privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="doc-hero">
+      <div class="wrap">
+        <h1 class="doc-title">Privacy Policy</h1>
+        <dl class="doc-meta">
+          <div>
+            <dt>Effective date</dt>
+            <dd>December 24, 2026</dd>
+          </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd>December 24, 2026</dd>
+          </div>
+          <div>
+            <dt>Website</dt>
+            <dd><a href="https://ds-67611.github.io/">https://ds-67611.github.io/</a></dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd><a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a></dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap doc-layout">
+      <div class="grid-12">
+        <nav class="doc-toc span-3" aria-label="Policy sections">
+          <p class="doc-toc-title">On this page</p>
+          <ol>
+            <li><a href="#overview">1. Overview</a></li>
+            <li><a href="#data-accessed">2. Google user data accessed</a></li>
+            <li><a href="#data-used">3. How data is used</a></li>
+            <li><a href="#limited-use">4. Limited Use compliance</a></li>
+            <li><a href="#data-sharing">5. Sharing and transfer</a></li>
+            <li><a href="#data-protection">6. Data protection</a></li>
+            <li><a href="#data-retention">7. Retention and deletion</a></li>
+            <li><a href="#static-hosting">8. Website and hosting</a></li>
+            <li><a href="#childrens-privacy">9. Children's privacy</a></li>
+            <li><a href="#changes-contact">10. Changes and contact</a></li>
+          </ol>
+        </nav>
+
+        <article class="doc-content span-8">
+          <section id="overview" class="doc-section">
+            <h2>1. Overview</h2>
+            <p>
+              Oak Drawer is a local-only backup utility compatible with Google Drive.
+              This Privacy Policy explains what Google user data Oak Drawer accesses when
+              you connect your Google account, how that data is used, how credentials and
+              backups are protected, and how you can revoke access or remove local data.
+            </p>
+            <p>
+              Oak Drawer is operated by the independent developer reachable at
+              <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>.
+              This informational website (<code>https://ds-67611.github.io/</code>) does
+              not require user accounts, does not set advertising cookies, and does not
+              run analytics trackers.
+            </p>
+          </section>
+
+          <section id="data-accessed" class="doc-section">
+            <h2>2. Google user data accessed</h2>
+            <p>
+              Prior to launching Google OAuth 2.0 consent, Oak Drawer displays an
+              in-product disclosure stating the exact access mode selected. Depending on
+              the mode you choose, Oak Drawer requests strictly one of the following
+              Google Drive scopes at a time:
+            </p>
+            <ul>
+              <li>
+                <strong>Primary mode: Read-only Drive access</strong>
+                (<code>https://www.googleapis.com/auth/drive.readonly</code>): views
+                folder hierarchy, reads file names, timestamps, checksums, and basic
+                metadata, and downloads Google Drive files to your local backup folder.
+                This scope cannot upload, modify, or delete any file in Google Drive.
+              </li>
+              <li>
+                <strong>Optional secondary mode: Full Drive write and restore access</strong>
+                (<code>https://www.googleapis.com/auth/drive</code>): requested only when
+                you explicitly enable uploading or restoring local files into existing
+                Google Drive folders. Google's <code>drive</code> scope grants permission
+                to view, create, modify, overwrite, move, and delete files across your
+                Google Drive. Oak Drawer performs write operations only when you
+                explicitly run and confirm a command and never deletes remote files
+                automatically. Because <code>drive</code> already includes read access,
+                it replaces <code>drive.readonly</code> when enabled rather than
+                requesting both scopes together.
+              </li>
+            </ul>
+            <p>
+              Note on <code>drive.file</code>: narrow per-file access
+              (<code>https://www.googleapis.com/auth/drive.file</code>) cannot list
+              existing folders or restore files into arbitrary pre-existing Drive folders,
+              because it only covers files created by the app or individually chosen
+              through Google Picker. Oak Drawer does not request access to Gmail, Google
+              Calendar, Google Contacts, Google Photos, or any unrelated Google services.
+            </p>
+          </section>
+
+          <section id="data-used" class="doc-section">
+            <h2>3. How Google user data is used</h2>
+            <p>
+              Google user data accessed by Oak Drawer is used solely to perform the
+              user-visible backup, verification, restore, and file transfer actions you
+              initiate on your local device:
+            </p>
+            <ul>
+              <li>
+                listing folders and comparing local and remote metadata (names,
+                timestamps, checksums) to determine which files need backup;
+              </li>
+              <li>
+                downloading Google Drive files directly to a local directory on your
+                computer for scheduled or manual offline backups;
+              </li>
+              <li>
+                uploading or restoring local files you explicitly select into Google
+                Drive when optional write mode is enabled.
+              </li>
+            </ul>
+            <p>
+              Oak Drawer does not use Google user data for advertising, retargeting,
+              user profiling, credit scoring, analytics, or any secondary purpose
+              unrelated to local backup and selective restore functionality.
+            </p>
+          </section>
+
+          <section id="limited-use" class="doc-section">
+            <h2>4. Limited Use compliance</h2>
+            <div class="doc-callout">
+              <p>
+                The use of information received from Google Workspace scopes by Oak
+                Drawer will adhere to the
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google User Data Policy (Google API Services User Data Policy)</a>,
+                including the
+                <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" rel="noopener noreferrer">Limited Use requirements</a>
+                and the
+                <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="noopener noreferrer">Google Workspace API User Data and Developer Policy</a>.
+              </p>
+            </div>
+            <ul>
+              <li>
+                <strong>No AI or ML training:</strong> Oak Drawer does
+                <strong>not</strong> use Google Workspace or Google Drive API data
+                (including raw, aggregated, anonymized, or derived data) to develop,
+                improve, or train any artificial intelligence or machine-learning
+                models, whether generalized, foundation, frontier, domain fine-tuned, or
+                personalized.
+              </li>
+              <li>
+                <strong>No human access to Drive data:</strong> Oak Drawer does not
+                collect, store, or transmit your Google Drive files or OAuth tokens to
+                developer systems, so the developer has no access to them. The only
+                exception is information you voluntarily include if you email
+                <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>
+                for support (please omit private Drive files and OAuth tokens).
+              </li>
+              <li>
+                <strong>No third-party sales or transfers:</strong> Google user data is
+                never sold, rented, traded, or transferred to advertisers, data brokers,
+                information resellers, or other third parties.
+              </li>
+            </ul>
+          </section>
+
+          <section id="data-sharing" class="doc-section">
+            <h2>5. Data sharing and transfer</h2>
+            <p>
+              Oak Drawer operates no remote server, cloud relay, or third-party data
+              processor that receives your Google Drive files, file metadata, or OAuth
+              tokens. All Google Drive API traffic travels directly between your local
+              device and Google's API endpoints.
+            </p>
+            <p>
+              Voluntary support emails sent to
+              <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>
+              are processed through Gmail solely to reply to your inquiry. Do not send
+              private Drive files, credentials, or tokens by email.
+            </p>
+          </section>
+
+          <section id="data-protection" class="doc-section">
+            <h2>6. Data protection mechanisms</h2>
+            <ul>
+              <li>
+                <strong>Encryption in transit:</strong> All connections between your
+                device and Google APIs use HTTPS / TLS.
+              </li>
+              <li>
+                <strong>Encrypted-at-rest local token storage:</strong> OAuth access and
+                refresh tokens are stored encrypted at rest using your operating system's
+                credential store or an encrypted local vault (such as Windows Credential
+                Manager / DPAPI, macOS Keychain, or Linux Secret Service), never in a
+                plain-text configuration file, and are never transmitted to developer
+                servers.
+              </li>
+              <li>
+                <strong>Local backup snapshots:</strong> Downloaded backup files are
+                written strictly to the local directory you choose on your computer. Use
+                your operating system's full-disk encryption (such as BitLocker,
+                FileVault, or LUKS) to protect offline snapshots and portable drives.
+              </li>
+              <li>
+                <strong>Mode separation and minimal scopes:</strong> Read-only backups
+                are kept separate from optional write/restore mode, and no unrelated
+                Google API scopes are requested.
+              </li>
+              <li>
+                <strong>Security incident reporting:</strong> If a security vulnerability
+                affecting Oak Drawer or Google user data is discovered, the developer
+                will report it promptly to
+                <a href="mailto:security@google.com">security@google.com</a> prior to
+                public disclosure. Because Oak Drawer has no user accounts or email
+                database, direct individual notification is not possible; instead,
+                security advisories are published on this site and project repository,
+                and users who previously contacted support may be notified when contact
+                details exist.
+              </li>
+            </ul>
+          </section>
+
+          <section id="data-retention" class="doc-section">
+            <h2>7. Data retention and deletion</h2>
+            <ul>
+              <li>
+                <strong>On developer servers (Google Drive data and tokens):</strong>
+                <strong>None (0 bytes).</strong> Neither your Google Drive files nor your
+                OAuth tokens are stored on any server operated by the developer.
+              </li>
+              <li>
+                <strong>On your local device:</strong> Downloaded backup snapshots and
+                encrypted OAuth tokens remain solely on your own computer until you
+                delete them.
+              </li>
+              <li>
+                <strong>Support correspondence:</strong> Emails you voluntarily send to
+                <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>
+                remain in Gmail until deleted upon request.
+              </li>
+            </ul>
+            <div class="doc-callout doc-callout-sun">
+              <p><strong>How to revoke access and delete data immediately:</strong></p>
+              <ol>
+                <li>
+                  Open your Google Account permissions page at
+                  <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer"><code>https://myaccount.google.com/permissions</code></a>,
+                  select <strong>Oak Drawer</strong>, and click
+                  <strong>Remove access</strong> to invalidate issued OAuth tokens
+                  immediately.
+                </li>
+                <li>
+                  Remove the stored Oak Drawer credential entry from your operating
+                  system credential store (or encrypted local vault) and delete any local
+                  backup folder you no longer want to keep.
+                </li>
+                <li>
+                  Optional: you do not need to email us to delete Drive data or tokens
+                  because no remote copy exists, though you may write to
+                  <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>
+                  to request deletion of any prior support emails.
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section id="static-hosting" class="doc-section">
+            <h2>8. Static website and hosting</h2>
+            <p>
+              This documentation website is served as static files via GitHub Pages
+              (<code>https://ds-67611.github.io/</code>). Standard web-server request
+              logs (such as IP address and requested path) may be processed temporarily
+              by GitHub as the host in accordance with the
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a>.
+            </p>
+            <p>
+              Display and body webfonts are loaded from Google Fonts
+              (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>)
+              without cookies; standard HTTP request metadata (such as IP address) is
+              received by Google Fonts when your browser fetches font files. No Google
+              Drive data or OAuth tokens ever pass through this website.
+            </p>
+          </section>
+
+          <section id="childrens-privacy" class="doc-section">
+            <h2>9. Children's privacy</h2>
+            <p>
+              Oak Drawer is a general-purpose local file backup utility not directed at
+              children under 13 (or the minimum age required in your jurisdiction). We do
+              not knowingly collect personal data from children.
+            </p>
+          </section>
+
+          <section id="changes-contact" class="doc-section">
+            <h2>10. Changes to this policy and contact</h2>
+            <p>
+              Updates to this Privacy Policy are posted at
+              <a href="https://ds-67611.github.io/privacy.html"><code>https://ds-67611.github.io/privacy.html</code></a>
+              with an updated effective date above. Any change that adds new OAuth scopes
+              requires renewed user consent on Google's OAuth screen before those scopes
+              can be used; updates to policy wording on existing scopes take effect when
+              published here.
+            </p>
+            <p>
+              For privacy questions, support, or security reports, contact
+              <a href="mailto:devidscotti67611@gmail.com"><strong>devidscotti67611@gmail.com</strong></a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="grid-12 footer-grid">
+        <div class="span-5">
+          <a class="brand" href="./">
+            <img class="brand-logo" src="./assets/logo-120.png" width="120" height="120" alt="Oak Drawer logo">
+            <span>Oak Drawer</span>
+          </a>
+          <p class="footer-lede">
+            Local-only backup utility compatible with Google Drive. Static documentation
+            hosted on GitHub Pages with no tracking cookies or analytics.
+          </p>
+        </div>
+
+        <div class="footer-col span-3 start-7">
+          <h2>Documentation</h2>
+          <ul class="footer-links">
+            <li><a href="./">Home</a></li>
+            <li><a href="./#how-it-works">How it works</a></li>
+            <li><a href="./#data-access">Data access</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col span-3 start-10">
+          <h2>Policies and support</h2>
+          <ul class="footer-links">
+            <li><a href="./privacy.html" aria-current="page">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          The use of information received from Google Workspace scopes by Oak Drawer will
+          adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" rel="noopener noreferrer">Limited Use requirements</a>
+          (and the
+          <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="noopener noreferrer">Workspace API User Data and Developer Policy</a>).
+        </p>
+        <p>
+          Oak Drawer is an independent utility and is not affiliated with, endorsed by,
+          or sponsored by Google LLC. Google and Google Drive are trademarks of Google
+          LLC.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Effective date: December 24, 2026</span>
+        <span>Oak Drawer</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

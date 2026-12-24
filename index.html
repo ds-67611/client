@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oak Drawer — Local Offline Backup Utility</title>
+  <meta name="description" content="A lightweight local utility for scheduled or manual offline backups and optional selective restores with Google Drive, running directly on your device with no third-party servers.">
+  <meta name="theme-color" content="#fffdf7">
+  <link rel="canonical" href="https://ds-67611.github.io/">
+  <!-- Google Search Console ownership verification slot (keep inside <head>, first 2 MB; do not remove after verifying):
+       <meta name="google-site-verification" content="REPLACE_WITH_SEARCH_CONSOLE_TOKEN"> -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oak Drawer">
+  <meta property="og:title" content="Oak Drawer">
+  <meta property="og:description" content="A lightweight local utility for scheduled or manual offline backups and optional selective restores with Google Drive, running directly on your device with no third-party servers.">
+  <meta property="og:url" content="https://ds-67611.github.io/">
+  <meta property="og:image" content="https://ds-67611.github.io/assets/hero-oak.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/logo-120.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Oak Drawer home">
+        <img class="brand-logo" src="./assets/logo-120.png" width="120" height="120" alt="Oak Drawer logo: a green oak leaf resting on weathered silvered oak wood">
+        <span>Oak Drawer</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./" aria-current="page">Home</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#data-access">Data access</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="grid-12 hero-grid">
+          <div class="hero-copy span-5">
+            <h1 id="hero-heading" class="hero-title">Oak Drawer</h1>
+            <p class="hero-lead">
+              A small, local-only backup utility compatible with Google Drive. It runs
+              directly on your own computer to save offline backup snapshots of your Drive
+              files and, only when explicitly enabled, upload or restore selected files
+              back to existing Drive folders.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#how-it-works">How it works</a>
+              <a class="btn btn-secondary" href="./privacy.html">Privacy Policy</a>
+            </div>
+          </div>
+
+          <figure class="hero-media span-7">
+            <img
+              src="./assets/hero-oak.jpg"
+              alt="Morning sunlight filtering through green oak leaves onto a weathered silvered oak board on natural linen, beside a fresh oak leaf"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+            >
+          </figure>
+        </div>
+
+        <ul class="fact-strip" aria-label="Key product facts">
+          <li>Runs locally on your device</li>
+          <li>No third-party servers</li>
+          <li>No accounts or subscriptions</li>
+          <li>Read-only by default</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="band band-oak" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading" class="section-heading">How it works</h2>
+        <p class="section-intro">
+          Three straightforward steps move copies of your Google Drive files directly
+          between Google's official APIs and a local directory on your computer.
+        </p>
+
+        <ol class="grid-12 steps-grid">
+          <li class="step-item span-4">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3 class="step-title">Authorize directly with Google</h3>
+            <p class="step-body">
+              When you run Oak Drawer locally, your browser opens Google's official
+              OAuth 2.0 consent screen after an in-product privacy disclosure. You pick
+              your Google account and review the exact permissions requested.
+            </p>
+          </li>
+
+          <li class="step-item span-4">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3 class="step-title">Save offline backup snapshots</h3>
+            <p class="step-body">
+              In its default read-only mode, Oak Drawer reads your folder structure and
+              downloads files directly from Google's APIs to a local folder you choose
+              for periodic or scheduled offline backups.
+            </p>
+          </li>
+
+          <li class="step-item span-4">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3 class="step-title">Optional write or restore mode</h3>
+            <p class="step-body">
+              Only when you explicitly switch on write mode and confirm a command does
+              Oak Drawer upload or restore selected local files back into existing
+              Google Drive folders.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="data-access" class="band band-morning" aria-labelledby="access-heading">
+      <div class="wrap">
+        <div class="grid-12">
+          <div class="span-7">
+            <h2 id="access-heading" class="section-heading">Why Oak Drawer requests Google Drive access</h2>
+            <p class="section-intro">
+              Oak Drawer separates read-only backup access from optional write access and
+              requests only one mode at a time, never requesting unrelated Google APIs.
+            </p>
+
+            <div class="permission-row">
+              <div class="permission-head">
+                <h3 class="permission-name">Primary mode: Read-only backup</h3>
+                <span class="scope-tag scope-tag-read">drive.readonly</span>
+                <span class="mode-tag">Default</span>
+              </div>
+              <p class="permission-desc">
+                Views folder structures, reads file metadata (names, timestamps,
+                checksums), and downloads Drive files directly to your local backup
+                folder. Cannot modify, upload, or delete files in Google Drive.
+              </p>
+            </div>
+
+            <div class="permission-row">
+              <div class="permission-head">
+                <h3 class="permission-name">Optional mode: Full Drive write and restore</h3>
+                <span class="scope-tag scope-tag-write">drive</span>
+                <span class="mode-tag mode-tag-secondary">Opt-in only</span>
+              </div>
+              <p class="permission-desc">
+                Enabled only when you explicitly turn on uploading or restoring into
+                existing Drive folders. Google's <code>drive</code> scope grants rights
+                to view, create, modify, overwrite, move, and delete Drive files; Oak
+                Drawer executes writes only on explicit user commands and replaces
+                <code>drive.readonly</code> rather than requesting both scopes.
+              </p>
+            </div>
+
+            <p class="permission-note">
+              Why not <code>drive.file</code>? Per-file access
+              (<code>drive.file</code>) can only see files created by the app or
+              individually picked via Google Picker, so it cannot back up or restore
+              into arbitrary pre-existing Drive folders.
+            </p>
+          </div>
+
+          <aside class="never-panel span-5 start-8" aria-labelledby="never-heading">
+            <h3 id="never-heading" class="never-heading">What Oak Drawer does not do</h3>
+            <ul class="never-list">
+              <li>
+                <svg class="never-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5.7 14.3l8.6-8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span>Does not transmit your Drive files, file names, metadata, or OAuth tokens to any developer-operated server.</span>
+              </li>
+              <li>
+                <svg class="never-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5.7 14.3l8.6-8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span>Does not display ads, sell data, profile users, or transfer Google user data to third parties or data brokers.</span>
+              </li>
+              <li>
+                <svg class="never-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M5.7 14.3l8.6-8.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span>Does not use Google Workspace or Google Drive data to develop, improve, or train any AI or machine-learning models (generalized or personalized).</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-oak" aria-labelledby="arch-heading">
+      <div class="wrap">
+        <div class="grid-12 arch-grid">
+          <div class="arch-prose span-6">
+            <h2 id="arch-heading" class="section-heading">Your data stays between your device and Google</h2>
+            <p>
+              Oak Drawer has no cloud backend, no telemetry service, and no hosted
+              database. All API requests travel directly over HTTPS/TLS between your
+              machine and Google APIs. OAuth access and refresh tokens are stored
+              encrypted at rest in your operating system's credential store or an
+              encrypted local vault rather than in a plain-text configuration file.
+            </p>
+            <p>
+              You can revoke Oak Drawer's access at any time from your Google Account
+              permissions page at
+              <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer"><code>https://myaccount.google.com/permissions</code></a>.
+              Removing the saved credential entry and local backup directory deletes all
+              local copies immediately.
+            </p>
+          </div>
+
+          <figure class="arch-diagram span-6 start-7">
+            <svg viewBox="0 0 540 248" role="img" aria-label="Direct HTTPS/TLS connection between your computer running Oak Drawer with encrypted OS credential storage and Google Drive APIs, with zero developer servers">
+              <rect x="12" y="24" width="184" height="132" rx="8" fill="#faf5e6" stroke="#b8ad8f" stroke-width="1.5"/>
+              <rect x="26" y="38" width="156" height="8" rx="2" fill="#e9f5e3"/>
+              <text x="104" y="70" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#2b2a24">Your computer</text>
+              <text x="104" y="92" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#5c594d">Oak Drawer utility</text>
+              <text x="104" y="114" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#2b2a24">Encrypted OS vault</text>
+              <text x="104" y="134" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#5c594d">Local backup folder</text>
+
+              <rect x="220" y="32" width="100" height="24" rx="12" fill="#e9f5e3"/>
+              <text x="270" y="48" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="500" fill="#215e35">HTTPS / TLS</text>
+
+              <text x="270" y="79" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#215e35">Default backup</text>
+              <line x1="202" y1="88" x2="338" y2="88" stroke="#2d7a47" stroke-width="2"/>
+              <path d="M211 82l-8 6 8 6" fill="none" stroke="#2d7a47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <line x1="202" y1="122" x2="338" y2="122" stroke="#7a7056" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <path d="M329 116l8 6-8 6" fill="none" stroke="#7a7056" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="270" y="142" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" fill="#5c594d">Opt-in restore</text>
+
+              <rect x="344" y="24" width="184" height="132" rx="8" fill="#e9f5e3" stroke="#b8ad8f" stroke-width="1.5"/>
+              <rect x="358" y="38" width="156" height="8" rx="2" fill="#fff6d6"/>
+              <text x="436" y="70" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#2b2a24">Google APIs</text>
+              <text x="436" y="92" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#5c594d">Official OAuth 2.0</text>
+              <text x="436" y="114" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#215e35">drive.readonly</text>
+              <text x="436" y="134" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#5c594d">drive (opt-in)</text>
+
+              <rect x="132" y="182" width="276" height="48" rx="8" fill="#fff6d6" stroke="#b8ad8f" stroke-width="1.25" stroke-dasharray="5 4"/>
+              <text x="270" y="203" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#2b2a24">Developer backend: none</text>
+              <text x="270" y="220" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#5c594d">0 bytes of Drive data or tokens</text>
+            </svg>
+            <figcaption class="arch-caption">
+              Backup snapshots remain on your local disk; OAuth tokens are encrypted at
+              rest in your OS credential store.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-morning" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="grid-12">
+          <div class="span-4">
+            <h2 id="faq-heading" class="section-heading">Common questions</h2>
+            <p class="section-intro">
+              Direct answers about accounts, local storage, permissions, and support.
+            </p>
+          </div>
+
+          <div class="faq-list span-7 start-7">
+            <div class="faq-item">
+              <h3>Does Oak Drawer require an account or sign-in on this website?</h3>
+              <p>
+                No. This website provides informational documentation and legal policy
+                hosting only. Authorization happens locally inside the utility via
+                Google's official OAuth screen.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Where are my backups and tokens stored?</h3>
+              <p>
+                Downloaded backups live solely in the local directory you choose on your
+                computer. OAuth tokens are stored encrypted at rest in your operating
+                system's credential store or encrypted local vault, never on developer
+                servers.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>Why does the utility request full Drive scopes instead of <code>drive.file</code>?</h3>
+              <p>
+                Backing up or restoring existing folders across Google Drive cannot be
+                done with <code>drive.file</code> alone, because that scope only covers
+                files created by the app or selected individually through Google Picker.
+                Read-only backups use <code>drive.readonly</code>; optional write and
+                restore mode uses <code>drive</code> exclusively when you enable it.
+              </p>
+            </div>
+
+            <div class="faq-item">
+              <h3>How do I get help or report a problem?</h3>
+              <p>
+                Email <a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a>.
+                Please do not attach private Drive files or OAuth tokens.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="grid-12 footer-grid">
+        <div class="span-5">
+          <a class="brand" href="./">
+            <img class="brand-logo" src="./assets/logo-120.png" width="120" height="120" alt="Oak Drawer logo">
+            <span>Oak Drawer</span>
+          </a>
+          <p class="footer-lede">
+            Local-only backup utility compatible with Google Drive. Static documentation
+            hosted on GitHub Pages with no tracking cookies or analytics.
+          </p>
+        </div>
+
+        <div class="footer-col span-3 start-7">
+          <h2>Documentation</h2>
+          <ul class="footer-links">
+            <li><a href="./">Home</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#data-access">Data access</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col span-3 start-10">
+          <h2>Policies and support</h2>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:devidscotti67611@gmail.com">devidscotti67611@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          The use of information received from Google Workspace scopes by Oak Drawer will
+          adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" rel="noopener noreferrer">Limited Use requirements</a>
+          (and the
+          <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy" rel="noopener noreferrer">Workspace API User Data and Developer Policy</a>).
+        </p>
+        <p>
+          Oak Drawer is an independent utility and is not affiliated with, endorsed by,
+          or sponsored by Google LLC. Google and Google Drive are trademarks of Google
+          LLC.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Effective date: December 24, 2026</span>
+        <span>Oak Drawer</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

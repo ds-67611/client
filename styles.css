@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   Oak Drawer — Sunlit Morning Design System
+   Base: Candidate A (frontend-design) luminous side-by-side daylight canvas
+   Merged craft: Candidate B (design-taste-frontend) equal-edge 12-column grid,
+   open scannable FAQ, refined scope tags, tonal buttons, structured 3-column
+   footer, crisp architecture schematic, drawn underlines & surface theming.
+   Hardened against impeccable/reference/craft-floor.md and grill-report.md.
+   ========================================================================== */
+
+:root {
+  /* Palette anchored to assets/hero-oak.jpg */
+  --morning: #fffdf7;
+  --sunlit-oak: #faf5e6;
+  --sun-glow: #fff6d6;
+  --sun-halo: #fff1bf;
+  --sun: #e8b931;             /* decorative only — never text or critical border */
+  --canopy: #2d7a47;          /* links on #fffdf7 (5.18:1), #faf5e6 (4.83:1) */
+  --canopy-deep: #215e35;     /* links/text on #e9f5e3 (6.86:1), #fff1bf (6.84:1) */
+  --leaf: #6fa84f;            /* decorative only — never text or critical icon */
+  --leaf-wash: #e9f5e3;
+  --silver-oak: #b8ad8f;      /* decorative rules & dividers only */
+  --silver-oak-soft: #cfc5a8; /* decorative hairlines only */
+  --silver-oak-line: rgba(184, 173, 143, 0.45);
+  --oak-ui: #7a7056;          /* accessible muted UI stroke (4.82:1 on #fffdf7) */
+  --bark: #2b2a24;            /* primary ink (14.15:1 on #fffdf7) */
+  --bark-muted: #5c594d;      /* secondary ink (6.90:1 on #fffdf7) */
+
+  /* Typography (non-blacklisted spec families, minimal weights) */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Shared equal-edge layout & rhythm */
+  --container-wide: 78rem;
+  --measure: 64ch;
+  --measure-doc: 68ch;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --col-gap: clamp(1.25rem, 2.5vw, 2rem);
+  --space-band: clamp(3.5rem, 6.8vw, 5.5rem);
+
+  /* Unified radius scale */
+  --r-sm: 4px;
+  --r-btn: 6px;
+  --r-panel: 8px;
+  --r-frame: 10px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-sun: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--morning);
+  color: var(--bark);
+  font-family: var(--font-body);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--silver-oak) var(--morning);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--morning);
+  color: var(--bark);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  caret-color: var(--canopy);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+::selection {
+  background-color: var(--sun-halo);
+  color: var(--bark);
+}
+
+a {
+  color: var(--canopy);
+  text-decoration-color: rgba(45, 122, 71, 0.42);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+a:hover {
+  color: var(--canopy-deep);
+  text-decoration-color: var(--canopy-deep);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--canopy);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--sunlit-oak);
+  color: var(--bark);
+  padding: 0.12em 0.36em;
+  border: 1px solid var(--silver-oak-line);
+  border-radius: var(--r-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.05rem;
+  background-color: var(--canopy);
+  color: var(--morning);
+  border-radius: var(--r-btn);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  color: var(--morning);
+}
+
+/* Shared container & 12-column equal-edge grid */
+.wrap {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  row-gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.grid-12 > * {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 960px) {
+  .span-3 { grid-column: auto / span 3; }
+  .span-4 { grid-column: auto / span 4; }
+  .span-5 { grid-column: auto / span 5; }
+  .span-6 { grid-column: auto / span 6; }
+  .span-7 { grid-column: auto / span 7; }
+  .span-8 { grid-column: auto / span 8; }
+  .start-7 { grid-column-start: 7; }
+  .start-8 { grid-column-start: 8; }
+  .start-10 { grid-column-start: 10; }
+}
+
+/* --------------------------------------------------------------------------
+   Header & Navigation (JS-free, <=5 links, 44px tap targets)
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--morning);
+  border-bottom: 1px solid var(--silver-oak-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.75rem;
+  padding-block: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding-block: 0.25rem;
+  color: var(--bark);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--canopy-deep);
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+}
+
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.15rem;
+  color: var(--bark-muted);
+  text-decoration: none;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.site-nav a:hover {
+  color: var(--canopy-deep);
+  border-bottom-color: rgba(45, 122, 71, 0.35);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--canopy-deep);
+  font-weight: 600;
+  border-bottom-color: var(--canopy);
+}
+
+/* --------------------------------------------------------------------------
+   Hero — Luminous morning daylight opening (always visible at frame 0)
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 85% at 88% 4%, rgba(255, 241, 191, 0.82) 0%, rgba(255, 246, 214, 0.42) 44%, rgba(255, 253, 247, 0) 78%),
+    radial-gradient(ellipse 46% 62% at 12% 10%, rgba(233, 245, 227, 0.56) 0%, rgba(255, 253, 247, 0) 72%),
+    linear-gradient(180deg, var(--sun-glow) 0%, var(--morning) 62%, var(--morning) 100%);
+  padding-top: clamp(2.1rem, 4.5vw, 3.6rem);
+  padding-bottom: clamp(2rem, 4vw, 2.9rem);
+  border-bottom: 1px solid var(--silver-oak-line);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 241, 191, 0) 34%,
+    rgba(255, 246, 214, 0.34) 62%,
+    rgba(232, 185, 49, 0.08) 76%,
+    rgba(255, 241, 191, 0) 94%
+  );
+}
+
+.hero-grid {
+  position: relative;
+  align-items: center;
+  row-gap: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.hero-copy {
+  animation: morningSettle 540ms var(--ease-sun) both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.9rem, 5.4vw, 4.45rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--bark);
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.hero-lead {
+  max-width: 44ch;
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.58;
+  color: var(--bark);
+  text-wrap: pretty;
+  margin-bottom: 1.6rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+/* Tonal buttons (zero arrows, 44px height) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--r-btn);
+  border: 1.5px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 90ms var(--ease-sun);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--canopy);
+  color: var(--morning);
+}
+
+.btn-primary:hover {
+  background-color: var(--canopy-deep);
+  color: var(--morning);
+}
+
+.btn-secondary {
+  background-color: var(--leaf-wash);
+  color: var(--canopy-deep);
+}
+
+.btn-secondary:hover {
+  background-color: #d8eccf;
+  color: var(--canopy-deep);
+}
+
+/* Unbordered sunlit photograph with single soft offset elevation */
+.hero-media {
+  position: relative;
+  border-radius: var(--r-frame);
+  overflow: hidden;
+  background-color: var(--sunlit-oak);
+  box-shadow: 0 22px 46px -28px rgba(43, 42, 36, 0.34);
+  animation: windowSettle 680ms var(--ease-sun) both;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+
+/* Fact ledger along bottom of hero (no middle-dot chrome) */
+.fact-strip {
+  position: relative;
+  list-style: none;
+  margin-top: clamp(1.85rem, 3.2vw, 2.5rem);
+  padding: 1.05rem 0 0;
+  border-top: 1px solid var(--silver-oak-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0;
+}
+
+.fact-strip li {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--bark-muted);
+  padding-right: 1.35rem;
+  margin-right: 1.35rem;
+  border-right: 1px solid var(--silver-oak-soft);
+  line-height: 1.35;
+}
+
+.fact-strip li:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+/* Frame-0 readable entrance (never traps text at opacity: 0) */
+@keyframes morningSettle {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes windowSettle {
+  from {
+    transform: translateY(10px) scale(1.012);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Bands & Headings (more space above heading than below it)
+   -------------------------------------------------------------------------- */
+.band {
+  padding-block: var(--space-band);
+}
+
+.band-oak {
+  background-color: var(--sunlit-oak);
+  border-block: 1px solid var(--silver-oak-line);
+}
+
+.band-morning {
+  background-color: var(--morning);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--bark);
+  text-wrap: balance;
+  margin-bottom: 0.75rem;
+}
+
+.section-intro {
+  max-width: var(--measure);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--bark-muted);
+  text-wrap: pretty;
+  margin-bottom: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+/* --------------------------------------------------------------------------
+   Section 2: How it works (earned 1–2–3 sequential numerals)
+   -------------------------------------------------------------------------- */
+.steps-grid {
+  list-style: none;
+  padding: 0;
+}
+
+.step-item {
+  position: relative;
+  padding-top: 1.3rem;
+  border-top: 2px solid var(--silver-oak);
+}
+
+.step-item::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 2.75rem;
+  height: 2px;
+  background-color: var(--sun);
+}
+
+.step-item:first-child::before {
+  background-color: var(--canopy);
+}
+
+.step-num {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--canopy-deep);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.step-title {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bark);
+  margin-bottom: 0.5rem;
+}
+
+.step-body {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--bark-muted);
+  max-width: 40ch;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Data access & What Oak Drawer does NOT do
+   -------------------------------------------------------------------------- */
+.permission-row {
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--silver-oak-soft);
+}
+
+.permission-row:last-child {
+  border-bottom: 1px solid var(--silver-oak-soft);
+}
+
+.permission-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.permission-name {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bark);
+}
+
+.scope-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.scope-tag-read {
+  background-color: var(--leaf-wash);
+  color: var(--canopy-deep);
+}
+
+.scope-tag-write {
+  background-color: var(--sun-halo);
+  color: var(--bark);
+}
+
+.mode-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--r-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background-color: var(--leaf-wash);
+  color: var(--canopy-deep);
+}
+
+.mode-tag-secondary {
+  background-color: var(--sun-halo);
+  color: var(--bark);
+}
+
+.permission-desc {
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--bark);
+}
+
+.permission-note {
+  margin-top: 1.25rem;
+  font-size: 0.96875rem;
+  line-height: 1.58;
+  color: var(--bark-muted);
+  max-width: 58ch;
+}
+
+/* Uniform full border — zero thick one-sided stripe (craft-floor.md) */
+.never-panel {
+  background-color: var(--leaf-wash);
+  border: 1px solid var(--silver-oak-soft);
+  border-radius: var(--r-panel);
+  padding: clamp(1.35rem, 2.6vw, 1.9rem);
+}
+
+.never-heading {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--bark);
+  margin-bottom: 1rem;
+}
+
+.never-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.never-list li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: var(--bark);
+}
+
+.never-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.28em;
+  color: var(--canopy-deep);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Section 4: Local-only architecture & clean SVG schematic
+   -------------------------------------------------------------------------- */
+.arch-grid {
+  align-items: center;
+}
+
+.arch-prose p {
+  max-width: var(--measure);
+  color: var(--bark);
+  margin-bottom: 1.05rem;
+}
+
+.arch-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.arch-diagram {
+  padding: clamp(1.15rem, 2.5vw, 1.65rem);
+  background-color: var(--morning);
+  border: 1px solid var(--silver-oak-soft);
+  border-radius: var(--r-panel);
+}
+
+.arch-diagram svg {
+  width: 100%;
+  height: auto;
+}
+
+.arch-caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.48;
+  color: var(--bark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section 5: Common questions (open scannable layout from Candidate B)
+   -------------------------------------------------------------------------- */
+.faq-list {
+  border-top: 1px solid var(--silver-oak-soft);
+}
+
+.faq-item {
+  padding-block: 1.35rem;
+  border-bottom: 1px solid var(--silver-oak-soft);
+}
+
+.faq-item h3 {
+  font-family: var(--font-body);
+  font-size: 1.09375rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--bark);
+  margin-bottom: 0.45rem;
+}
+
+.faq-item p {
+  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--bark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Legal Document Pages (privacy.html, terms.html — calm Read mode)
+   -------------------------------------------------------------------------- */
+.doc-hero {
+  background:
+    radial-gradient(ellipse 60% 90% at 92% 0%, rgba(255, 241, 191, 0.72) 0%, rgba(255, 253, 247, 0) 72%),
+    linear-gradient(180deg, var(--sun-glow) 0%, var(--morning) 100%);
+  padding-block: clamp(2.4rem, 5vw, 3.6rem) clamp(1.75rem, 3vw, 2.4rem);
+  border-bottom: 1px solid var(--silver-oak-line);
+}
+
+.doc-title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: var(--bark);
+  margin-bottom: 1.25rem;
+}
+
+.doc-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, max-content));
+  gap: 0.8rem 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--silver-oak-line);
+}
+
+.doc-meta div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.doc-meta dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--bark-muted);
+}
+
+.doc-meta dd {
+  font-size: 0.96875rem;
+  color: var(--bark);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.doc-layout {
+  padding-block: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.doc-toc {
+  position: sticky;
+  top: 1.5rem;
+  padding-right: 1rem;
+  border-right: 1px solid var(--silver-oak-line);
+}
+
+.doc-toc-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bark);
+  margin-bottom: 0.5rem;
+}
+
+.doc-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.doc-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--bark-muted);
+  text-decoration: none;
+  padding-block: 0.35rem;
+}
+
+.doc-toc a:hover {
+  color: var(--canopy-deep);
+  text-decoration: underline;
+}
+
+.doc-content {
+  max-width: var(--measure-doc);
+}
+
+.doc-section {
+  padding-top: 2.15rem;
+  margin-top: 2.15rem;
+  border-top: 1px solid var(--silver-oak-line);
+  scroll-margin-top: 1.5rem;
+}
+
+.doc-section:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.doc-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.68rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--bark);
+  margin-bottom: 0.85rem;
+  text-wrap: balance;
+}
+
+.doc-section p,
+.doc-section li {
+  font-size: 1.03125rem;
+  line-height: 1.66;
+  color: var(--bark);
+  overflow-wrap: break-word;
+}
+
+.doc-section p {
+  margin-bottom: 0.95rem;
+  text-wrap: pretty;
+}
+
+.doc-section p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section ul,
+.doc-section ol {
+  margin: 0.5rem 0 1.05rem;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.doc-section li::marker {
+  color: var(--canopy);
+}
+
+/* Full border tinted callout — no thick one-sided stripe */
+.doc-callout {
+  background-color: var(--leaf-wash);
+  border: 1px solid var(--silver-oak-soft);
+  border-radius: var(--r-panel);
+  padding: 1.2rem 1.35rem;
+  margin-bottom: 1.15rem;
+}
+
+.doc-callout a {
+  color: var(--canopy-deep);
+  text-decoration-color: rgba(33, 94, 53, 0.45);
+}
+
+.doc-callout a:hover {
+  text-decoration-color: var(--canopy-deep);
+}
+
+.doc-callout-sun {
+  background-color: var(--sun-glow);
+}
+
+.doc-callout p {
+  margin-bottom: 0;
+  font-weight: 500;
+  color: var(--bark);
+}
+
+/* --------------------------------------------------------------------------
+   Structured 3-column Footer (merged from Candidate B + full policy links)
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--sunlit-oak);
+  border-top: 1px solid var(--silver-oak-soft);
+  padding-block: clamp(2.75rem, 5vw, 3.75rem) clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.footer-grid {
+  padding-bottom: 1.85rem;
+  border-bottom: 1px solid var(--silver-oak-line);
+}
+
+.footer-lede {
+  margin-top: 0.7rem;
+  max-width: 40ch;
+  font-size: 0.96875rem;
+  line-height: 1.56;
+  color: var(--bark-muted);
+}
+
+.footer-col h2 {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bark);
+  margin-bottom: 0.45rem;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--canopy-deep);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--canopy-deep);
+}
+
+.footer-legal {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 0.65rem;
+  max-width: 78ch;
+}
+
+.footer-legal p {
+  font-size: 0.90625rem;
+  line-height: 1.58;
+  color: var(--bark-muted);
+}
+
+.footer-legal a {
+  color: var(--canopy-deep);
+}
+
+.footer-bottom {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--silver-oak-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  color: var(--bark-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments (320px, 390px, 768px, 1440px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 959px) {
+  .hero-lead {
+    max-width: 58ch;
+  }
+
+  .doc-toc {
+    position: static;
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--silver-oak-line);
+  }
+
+  .doc-toc ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    column-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding-block: 0.6rem;
+    gap: 0.25rem 1rem;
+  }
+
+  .site-nav {
+    gap: 0 0.9rem;
+  }
+
+  .site-nav a {
+    font-size: 0.9375rem;
+  }
+
+  .hero {
+    padding-top: 1.6rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .fact-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .fact-strip li {
+    border-right: none;
+    padding-right: 0;
+    margin-right: 0;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--silver-oak);
+  }
+}
+
+/* Calm reduced-motion override (preserves instant feedback states) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-copy,
+  .hero-media {
+    animation: none;
+  }
+
+  a,
+  .site-nav a,
+  .btn {
+    transition: none;
+  }
+}
+
+/* Clean print layout for Privacy Policy & Terms */
+@media print {
+  .site-header,
+  .doc-toc,
+  .skip-link {
+    display: none;
+  }
+
+  body,
+  .doc-hero,
+  .site-footer {
+    background: #fff;
+    color: #000;
+  }
+
+  .doc-content {
+    max-width: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #333;
+  }
+}
